@@ -1,0 +1,77 @@
+/* Characters: colours from brand/tokens.css only. States are classes on the svg: st-idle, st-talk, st-happy, st-oops, st-listen. */
+.char { display: block; width: 100%; height: 100%; }
+.ch { width: 100%; height: 100%; overflow: visible; }
+.ch .all { transform-origin: 100px 180px; }
+
+.ch-owl    { --b: var(--c-primary-300); --d: var(--c-primary);   --belly: var(--c-surface); --inner: var(--c-primary-100); }
+.ch-rabbit { --b: var(--c-surface-2);   --d: var(--c-copper);    --belly: var(--c-surface); --inner: var(--c-copper-100); }
+.ch-turtle { --b: var(--c-sage);        --d: var(--c-primary-700); --belly: var(--c-sage-100); --inner: var(--c-sage-100); }
+.ch-fox    { --b: var(--c-copper);      --d: var(--c-primary-700); --belly: var(--c-surface); --inner: var(--c-copper-100); }
+
+.ch .p-body  { fill: var(--b); stroke: var(--c-primary-700); stroke-width: 3; }
+.ch .p-dark  { fill: var(--d); stroke: var(--c-primary-700); stroke-width: 3; }
+.ch .p-belly { fill: var(--belly); }
+.ch .p-inner { fill: var(--inner); }
+.ch .p-line  { stroke: var(--c-primary-700); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.ch .p-white { fill: #fff; stroke: var(--c-primary-700); stroke-width: 2.5; }
+.ch .p-ink   { fill: var(--c-primary-700); }
+.ch .p-beak  { fill: var(--c-accent); stroke: var(--c-primary-700); stroke-width: 2.5; stroke-linejoin: round; }
+.ch .p-nose  { fill: var(--c-copper); stroke: var(--c-primary-700); stroke-width: 2.5; stroke-linejoin: round; }
+.ch-fox .p-nose { fill: var(--c-primary-700); }
+.ch .cheek { fill: var(--c-copper); opacity: .3; }
+
+.ch .m-smile { stroke: var(--c-primary-700); stroke-width: 4; stroke-linecap: round; }
+.ch .m-open, .ch .m-o { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ch .eye-happy { stroke: var(--c-primary-700); stroke-width: 4; stroke-linecap: round; opacity: 0; }
+.ch .lid { transform-box: fill-box; transform-origin: top; transform: scaleY(0); stroke: none; }
+.ch .pupil { transition: transform var(--t-mid) var(--ease-out); }
+
+/* idle: breathe and blink */
+.st-idle .all { animation: ch-breathe 3.6s ease-in-out infinite; }
+.st-idle .lid { animation: ch-blink 4.2s infinite; }
+.ch .ear-l { transform-origin: 72px 88px; } .ch .ear-r { transform-origin: 128px 88px; }
+@keyframes ch-breathe { 50% { transform: scale(1.025, .985); } }
+@keyframes ch-blink { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+
+/* talk: mouth opens and closes, body nods */
+.st-talk .m-smile { opacity: 0; }
+.st-talk .m-open { opacity: 1; animation: ch-mouth .3s ease-in-out infinite alternate; }
+.st-talk .all { animation: ch-nod .6s ease-in-out infinite; }
+@keyframes ch-mouth { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@keyframes ch-nod { 50% { transform: translateY(-3px) rotate(-1deg); } }
+
+/* happy: eyes curve, big open smile, bounce, wings and ears lift */
+.st-happy .eye-happy { opacity: 1; } .st-happy .pupil, .st-happy .p-white { opacity: 0; }
+.st-happy .m-smile { opacity: 0; } .st-happy .m-open { opacity: 1; transform: scale(1.15, 1); }
+.st-happy .all { animation: ch-bounce .55s var(--ease-spring) 3; }
+.st-happy .wing-l { animation: ch-flap-l .3s ease-in-out 4 alternate; } .st-happy .wing-r { animation: ch-flap-r .3s ease-in-out 4 alternate; }
+.st-happy .ear-l { animation: ch-ear-l .3s ease-in-out 4 alternate; } .st-happy .ear-r { animation: ch-ear-r .3s ease-in-out 4 alternate; }
+.st-happy .tail { animation: ch-tail .25s ease-in-out 6 alternate; }
+@keyframes ch-bounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-16px) scale(.97, 1.04); } 70% { transform: translateY(0) scale(1.04, .96); } }
+@keyframes ch-flap-l { to { transform: rotate(18deg); } } @keyframes ch-flap-r { to { transform: rotate(-18deg); } }
+.ch .wing-l { transform-box: fill-box; transform-origin: 100% 20%; } .ch .wing-r { transform-box: fill-box; transform-origin: 0% 20%; }
+@keyframes ch-ear-l { to { transform: rotate(-10deg); } } @keyframes ch-ear-r { to { transform: rotate(10deg); } }
+.ch .tail { transform-box: fill-box; transform-origin: 0% 100%; }
+@keyframes ch-tail { to { transform: rotate(12deg); } }
+
+/* oops: gentle, never harsh: small round mouth, head tilt, ears droop */
+.st-oops .m-smile { opacity: 0; } .st-oops .m-o { opacity: 1; }
+.st-oops .all { animation: ch-tilt 1.2s ease-in-out 1; transform: rotate(-4deg); }
+.st-oops .ear-l { transform: rotate(-14deg); } .st-oops .ear-r { transform: rotate(14deg); }
+@keyframes ch-tilt { 0% { transform: rotate(0); } 40% { transform: rotate(-6deg); } 100% { transform: rotate(-4deg); } }
+
+/* listen: head tilts toward the sound, ears perk and wiggle, eyes look aside */
+.st-listen .all { transform: rotate(5deg); }
+.st-listen .pupil { transform: translate(3px, 0); }
+.st-listen .ear-l, .st-listen .ear-r { animation: ch-ear-l 1s ease-in-out infinite alternate; }
+.st-listen .m-smile { stroke-width: 5; }
+
+/* the guide lives in the bottom dock (ui.css): small, never over content */
+.dock .mascot { display: contents; }
+.dock .char { flex: none; width: 3.25rem; height: 3.25rem; }
+.dock .bubble { flex: 1; min-width: 0; margin: 0; padding: var(--sp-1) var(--sp-3); color: var(--c-text); font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 1.4; border-inline-start: 4px solid var(--c-accent); }
+.dock .bubble[lang="ar"] { font-family: var(--font-ar); font-size: var(--fs-md); }
+.bubble.pop { animation: bubble-pop var(--t-mid) var(--ease-spring); }
+@keyframes bubble-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mascot-inline { width: 7rem; height: 7rem; flex: none; }
+@media (prefers-reduced-motion: reduce) { .ch *, .bubble { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>if (location.search.indexOf('preview=') < 0) { location.replace(location.pathname + '?preview=1&tafsir=quranenc' + (location.search ? '&' + location.search.slice(1) : '')); }</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7EE">
+<title>Quran Play (preview)</title>
+<script src="theme.js?v=20261202h"></script>
+<link rel="stylesheet" href="brand/tokens.css?v=20261202h">
+<link rel="stylesheet" href="fx.css?v=20261202h">
+<link rel="stylesheet" href="characters.css?v=20261202h">
+<link rel="stylesheet" href="ui.css?v=20261202h">
+</head>
+<body>
+<header class="appbar">
+  <button id="homeBtn" class="brand" type="button" aria-label="Jawwid">
+    <span class="logo-tile" id="logoTile"><img id="logoImg" src="brand/jawwid-logo.jpg" alt="Jawwid"></span>
+  </button>
+  <span class="grow"></span>
+  <button id="progBtn" class="pill-btn" type="button"><span id="starIc"></span><span id="total">0</span></button>
+  <button id="themeBtn" class="pill-btn theme-btn" type="button" aria-label="Theme"><span id="themeIc"></span><span id="themeTx" class="theme-tx">Auto</span></button>
+  <span class="seg" role="group" aria-label="Language">
+    <button id="langEn" type="button" lang="en" aria-pressed="true">EN</button>
+    <button id="langAr" type="button" lang="ar" aria-pressed="false">AR</button>
+  </span>
+</header>
+<aside class="release-badge" role="note"><strong>PREVIEW</strong> &middot; Quran Play is a preview. Its lessons, games and notes have not yet been reviewed by qualified scholars and teachers. Everything is inside this page and works without an internet connection. <span lang="ar" dir="rtl">نسخة تجريبية: لم تُراجع بعد من قبل المتخصصين.</span></aside>
+<p id="demoBanner" class="demo" hidden></p>
+<div class="shell" id="shell">
+  <span class="shell-gap" aria-hidden="true"></span>
+  <main id="main"></main>
+  <div class="teacher-wrap" id="teacherWrap" hidden>
+    <button id="teacherToggle" class="teacher-tab" type="button" aria-expanded="false" aria-controls="teacher"><span id="teacherToggleIc"></span><span id="teacherToggleTx">Teacher panel</span></button>
+    <aside id="teacher" class="teacher" aria-label="Teacher panel" hidden></aside>
+  </div>
+</div>
+<footer class="release-credits"><p>Quran text: <a href="https://tanzil.net" rel="noopener">Tanzil Project, https://tanzil.net</a> (Uthmani v1.1, unchanged except that the bismillah heading is omitted from ayah 1 of surahs 2-114 except 9). Recitation: Mahmoud Khalil Al-Husary. Explanations: Al-Muyassar (QuranEnc) and the other data sets listed in NOTICE.txt. Everything else on this page is original to Jawwid Quran Play and is a preview draft.</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<nav class="dock" id="dock" aria-label="Navigation">
+  <div class="dock-in" id="dockIn">
+    <button id="dockHome" class="dock-btn" type="button"><span class="dock-ic" id="dockHomeIc"></span><span class="dock-tx" id="dockHomeTx">Home</span></button>
+    <button id="dockProg" class="dock-btn" type="button"><span class="dock-ic" id="dockProgIc"></span><span class="dock-tx" id="dockProgTx">Progress</span></button>
+    <button id="dockFun" class="dock-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="dock-ic" id="dockFunIc"></span><span class="dock-tx" id="dockFunTx">Fun</span></button>
+    <button id="dockGuide" class="dock-btn guide-btn" type="button"><span class="dock-ic guide-ic" id="guideSlot"></span><span class="dock-tx" id="dockGuideTx">Guide</span></button>
+  </div>
+  <div class="menu" id="celeb" hidden>
+    <span class="menu-row" role="group" aria-label="Celebration">
+      <button class="cel" data-k="balloons" type="button" title="Balloons">&#127880;</button>
+      <button class="cel" data-k="fireworks" type="button" title="Fireworks">&#127878;</button>
+      <button class="cel" data-k="trophy" type="button" title="Trophy">&#127942;</button>
+    </span>
+  </div>
+</nav>
+<script src="logic.js?v=20261202h"></script>
+<script src="questions.js?v=20261202h"></script>
+<script src="gamelib.js?v=20261202h"></script>
+<script src="word-art.js?v=20261202h"></script>
+<script src="word-learn.js?v=20261202h"></script>
+<script src="memcheck.js?v=20261202h"></script>
+<script src="portions.js?v=20261202h"></script>
+<script src="enrich.js?v=20261202h"></script>
+<script src="fx.js?v=20261202h"></script>
+<script src="icons.js?v=20261202h"></script>
+<script src="characters.js?v=20261202h"></script>
+<script src="voice.js?v=20261202h"></script>
+<script src="strings-en.js?v=20261202h"></script>
+<script src="../arabic/quran-play-ui/strings-ar.js?v=20261202h"></script>
+<script src="../arabic/quran-play-ui/voice-lines.js?v=20261202h"></script>
+<script src="../arabic/quran-play-ui/word-learn-ar.js?v=20261202h"></script>
+<script src="../arabic/quran-play-ui/fadail-data.js?v=20261202h"></script>
+<script src="demo.js?v=20261202h"></script>
+<script src="data/quran-data.js?v=20261202h"></script>
+<script src="data/enrichment.js?v=20261202h"></script>
+<script src="data/approved-hadith.js?v=20261202h"></script>
+<script src="data/content-index.js?v=20261202h"></script>
+<script src="data/audio/ayahs-local.js?v=20261202h"></script>
+<script src="data/story-data.js?v=20261202h"></script>
+<script src="data/teacher-notes.js?v=20261202h"></script>
+<script src="activities-data.js?v=20261202h"></script>
+<script src="data/word-audio/clips.js?v=20261202h"></script>
+<script src="portions-data.js?v=20261202h"></script>
+<script src="lexicon.js?v=20261202h"></script>
+<script src="lexicon-visuals.js?v=20261202h"></script>
+<script src="assessment.js?v=20261202h"></script>
+<script src="wordcards.js?v=20261202h"></script>
+<script src="games.js?v=20261202h"></script>
+<script src="data/moyassar.js"></script>
+<script src="data/content-draft/001.js"></script>
+<script src="data/content-draft/002.js"></script>
+<script src="data/content-draft/003.js"></script>
+<script src="data/content-draft/004.js"></script>
+<script src="data/content-draft/005.js"></script>
+<script src="data/content-draft/006.js"></script>
+<script src="data/content-draft/007.js"></script>
+<script src="data/content-draft/008.js"></script>
+<script src="data/content-draft/009.js"></script>
+<script src="data/content-draft/010.js"></script>
+<script src="data/content-draft/011.js"></script>
+<script src="data/content-draft/012.js"></script>
+<script src="data/content-draft/013.js"></script>
+<script src="data/content-draft/014.js"></script>
+<script src="data/content-draft/015.js"></script>
+<script src="data/content-draft/016.js"></script>
+<script src="data/content-draft/017.js"></script>
+<script src="data/content-draft/018.js"></script>
+<script src="data/content-draft/019.js"></script>
+<script src="data/content-draft/020.js"></script>
+<script src="data/content-draft/021.js"></script>
+<script src="data/content-draft/022.js"></script>
+<script src="data/content-draft/023.js"></script>
+<script src="data/content-draft/024.js"></script>
+<script src="data/content-draft/025.js"></script>
+<script src="data/content-draft/026.js"></script>
+<script src="data/content-draft/027.js"></script>
+<script src="data/content-draft/028.js"></script>
+<script src="data/content-draft/029.js"></script>
+<script src="data/content-draft/030.js"></script>
+<script src="data/content-draft/031.js"></script>
+<script src="data/content-draft/032.js"></script>
+<script src="data/content-draft/033.js"></script>
+<script src="data/content-draft/034.js"></script>
+<script src="data/content-draft/035.js"></script>
+<script src="data/content-draft/036.js"></script>
+<script src="data/content-draft/037.js"></script>
+<script src="data/content-draft/038.js"></script>
+<script src="data/content-draft/039.js"></script>
+<script src="data/content-draft/040.js"></script>
+<script src="data/content-draft/041.js"></script>
+<script src="data/content-draft/042.js"></script>
+<script src="data/content-draft/043.js"></script>
+<script src="data/content-draft/044.js"></script>
+<script src="data/content-draft/045.js"></script>
+<script src="data/content-draft/046.js"></script>
+<script src="data/content-draft/047.js"></script>
+<script src="data/content-draft/048.js"></script>
+<script src="data/content-draft/049.js"></script>
+<script src="data/content-draft/050.js"></script>
+<script src="data/content-draft/051.js"></script>
+<script src="data/content-draft/052.js"></script>
+<script src="data/content-draft/053.js"></script>
+<script src="data/content-draft/054.js"></script>
+<script src="data/content-draft/055.js"></script>
+<script src="data/content-draft/056.js"></script>
+<script src="data/content-draft/057.js"></script>
+<script src="data/content-draft/058.js"></script>
+<script src="data/content-draft/059.js"></script>
+<script src="data/content-draft/060.js"></script>
+<script src="data/content-draft/061.js"></script>
+<script src="data/content-draft/062.js"></script>
+<script src="data/content-draft/063.js"></script>
+<script src="data/content-draft/064.js"></script>
+<script src="data/content-draft/065.js"></script>
+<script src="data/content-draft/066.js"></script>
+<script src="data/content-draft/067.js"></script>
+<script src="data/content-draft/068.js"></script>
+<script src="data/content-draft/069.js"></script>
+<script src="data/content-draft/070.js"></script>
+<script src="data/content-draft/071.js"></script>
+<script src="data/content-draft/072.js"></script>
+<script src="data/content-draft/073.js"></script>
+<script src="data/content-draft/074.js"></script>
+<script src="data/content-draft/075.js"></script>
+<script src="data/content-draft/076.js"></script>
+<script src="data/content-draft/077.js"></script>
+<script src="data/content-draft/078.js"></script>
+<script src="data/content-draft/079.js"></script>
+<script src="data/content-draft/080.js"></script>
+<script src="data/content-draft/081.js"></script>
+<script src="data/content-draft/082.js"></script>
+<script src="data/content-draft/083.js"></script>
+<script src="data/content-draft/084.js"></script>
+<script src="data/content-draft/085.js"></script>
+<script src="data/content-draft/086.js"></script>
+<script src="data/content-draft/087.js"></script>
+<script src="data/content-draft/088.js"></script>
+<script src="data/content-draft/089.js"></script>
+<script src="data/content-draft/090.js"></script>
+<script src="data/content-draft/091.js"></script>
+<script src="data/content-draft/092.js"></script>
+<script src="data/content-draft/093.js"></script>
+<script src="data/content-draft/094.js"></script>
+<script src="data/content-draft/095.js"></script>
+<script src="data/content-draft/096.js"></script>
+<script src="data/content-draft/097.js"></script>
+<script src="data/content-draft/098.js"></script>
+<script src="data/content-draft/099.js"></script>
+<script src="data/content-draft/100.js"></script>
+<script src="data/content-draft/101.js"></script>
+<script src="data/content-draft/102.js"></script>
+<script src="data/content-draft/103.js"></script>
+<script src="data/content-draft/104.js"></script>
+<script src="data/content-draft/105.js"></script>
+<script src="data/content-draft/106.js"></script>
+<script src="data/content-draft/107.js"></script>
+<script src="data/content-draft/108.js"></script>
+<script src="data/content-draft/109.js"></script>
+<script src="data/content-draft/110.js"></script>
+<script src="data/content-draft/111.js"></script>
+<script src="data/content-draft/112.js"></script>
+<script src="data/content-draft/113.js"></script>
+<script src="data/content-draft/114.js"></script>
+<script src="app.js?v=20261202h"></script>
+</body>
+</html>

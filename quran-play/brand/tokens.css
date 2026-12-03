@@ -1,0 +1,77 @@
+/* Jawwid design system: THE ONLY place colours, type, spacing, radius, shadow and motion are defined.
+   Every screen (ui.css, characters.css, preview.html) uses these variables and nothing else.
+   Palette: derived from the Jawwid logo's family (deep teal + warm gold) but deliberately re-tuned:
+   petrol teal instead of flat teal, honey gold instead of yellow, with copper, dusk plum and sage as quiet supporting tones.
+   Retune here and every screen follows. Contrast is checked by test-contrast.js. */
+/* THEMES. Two palettes with the same variable names as design-proposal.html:
+   light = direction A (soft light premium), dark = direction B (calm night, deep green). theme.js sets data-theme on <html>.
+   The old --c-* names below are aliases onto the theme variables, so every rule follows the theme. Contrast: test-contrast.js (both themes). */
+:root, :root[data-theme="light"] {
+  --bg: #FBF7EE; --surface: #FFFEFA; --s2: #F4EEE0; --ink: #22393D; --soft: #4B6165;
+  --head: #135A62; --btn: #17636B; --onBtn: #FFFFFF; --onAccent: #22393D;
+  --gold: #C9A24B; --goldInk: #7A5710;               /* gold is decoration only; text in gold uses --goldInk */
+  --t1: #E2F0EA; --t2: #E2EEF2; --t3: #F7E8DC; --t4: #EBE7F3; --t5: #F7EFD3;
+  --ok: #1F6B42; --bad: #8E3F2D; --okbg: #E2F0EA; --badbg: #F7E8DC;
+  --line: #E8E0CE; --p300: #8DBDBF; --deco-copper: #C98A66; --deco-plum: #8C7BB8; --deco-sage: #7FB08F;
+  --shadow: 0 6px 24px rgba(34,57,61,.07); --btn-shadow: 0 6px 16px rgba(23,99,107,.22); --radius: 22px; --frame: #E9E0CB;
+  --overlay: rgba(19,50,54,.45);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0D2427; --surface: #143235; --s2: #1B4044; --ink: #EEF5F0; --soft: #B4CCC7;
+  --head: #8FE0CC; --btn: #8FE0CC; --onBtn: #0A2326; --onAccent: #0A2326;
+  --gold: #F2CE78; --goldInk: #F2CE78;
+  --t1: #1A4A4B; --t2: #1F3A55; --t3: #442B35; --t4: #35305A; --t5: #3A3A22;
+  --ok: #8FE0A8; --bad: #F2A58F; --okbg: #1F4A3A; --badbg: #442B35;
+  --line: #24494D; --p300: #3C7F80; --deco-copper: #D9946E; --deco-plum: #A797E0; --deco-sage: #6FC08B;
+  --shadow: 0 0 0 1px rgba(143,224,204,.08), 0 12px 30px rgba(0,0,0,.28); --btn-shadow: 0 0 24px rgba(143,224,204,.38); --radius: 24px; --frame: #081A1C;
+  --overlay: rgba(2,12,14,.62);
+  color-scheme: dark;
+}
+:root {
+  /* aliases used by ui.css / characters.css / games */
+  --c-bg: var(--bg); --c-bg-2: var(--s2); --c-surface: var(--surface); --c-surface-2: var(--s2); --c-line: var(--line);
+  --c-text: var(--ink); --c-text-soft: var(--soft);
+  --c-primary: var(--head); --c-primary-700: var(--head); --c-primary-300: var(--p300); --c-primary-100: var(--t1); --c-on-primary: var(--onBtn);
+  --c-accent: var(--gold); --c-accent-700: var(--goldInk); --c-accent-100: var(--t5); --c-on-accent: var(--onAccent);
+  --c-copper: var(--deco-copper); --c-copper-100: var(--t3); --c-plum: var(--deco-plum); --c-plum-100: var(--t4); --c-sage: var(--deco-sage); --c-sage-100: var(--okbg);
+  --c-success: var(--ok); --c-success-100: var(--okbg); --c-error: var(--bad); --c-error-100: var(--badbg);
+  --c-focus: var(--gold); --c-focus-ring: var(--head); --c-overlay: var(--overlay);
+  --tile-1-bg: var(--t1); --tile-2-bg: var(--t2); --tile-3-bg: var(--t3); --tile-4-bg: var(--t4); --tile-5-bg: var(--t5);
+  --tile-1-ink: var(--ink); --tile-2-ink: var(--ink); --tile-3-ink: var(--ink); --tile-4-ink: var(--ink); --tile-5-ink: var(--ink);
+
+  /* ---- typography ---- */
+  --font-ui:      ui-rounded, "SF Pro Rounded", "Avenir Next Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar:      "Noto Naskh Arabic", "Geeza Pro", "Al Nile", "Segoe UI", "Tahoma", sans-serif;
+  --font-quran:   "Amiri Quran", "KFGQPC Uthmanic Script HAFS", "Scheherazade New", "Geeza Pro", "Noto Naskh Arabic", serif;
+  --fs-xs:  1rem;       --fs-sm: 1.0625rem;  --fs-md: 1.1875rem;  --fs-lg: 1.375rem;
+  --fs-xl:  1.75rem;   --fs-2xl: 2.25rem;  --fs-3xl: clamp(2.25rem, 6vw, 3.25rem);
+  --fs-quran: clamp(1.9rem, 5.2vw, 2.75rem);   /* Quran text in cards */
+  --fs-quran-lg: clamp(2.4rem, 7vw, 3.6rem);
+  --lh-ui: 1.45;  --lh-quran: 2.15;
+  --fw-regular: 500; --fw-bold: 700; --fw-heavy: 800;
+
+  /* ---- spacing (4px scale) ---- */
+  --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.5rem;
+  --sp-6: 2rem;   --sp-7: 3rem;  --sp-8: 4rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --maxw: 64rem;
+  --tap: 3.5rem;            /* minimum touch target */
+  --tap-lg: 4.5rem;
+  --dock-h: 4rem;           /* bottom dock (nav + guide) */
+  --header-h: 3.5rem;
+
+  /* ---- shape and depth ---- */
+  --r-sm: .75rem; --r-md: 1.1rem; --r-lg: 1.4rem; --r-xl: 2rem; --r-pill: 999px;
+  --shadow-1: var(--shadow); --shadow-2: var(--shadow); --shadow-3: 0 16px 44px rgba(0,0,0,.22);
+  --shadow-press: inset 0 2px 0 rgba(0,0,0,.12);
+  --border: 2px solid var(--c-line);
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: 140ms; --t-mid: 260ms; --t-slow: 480ms;
+
+  /* ---- layers ---- */
+  --z-header: 20; --z-mascot: 30; --z-toast: 60; --z-fx: 50;
+}

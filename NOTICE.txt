@@ -1,0 +1,42 @@
+Quran text: Tanzil Project, https://tanzil.net (Uthmani v1.1)
+
+The copyright notice of the downloaded file, reproduced verbatim as the licence requires:
+
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Tanzil Quran Text (Uthmani, Version 1.1)
+#  Copyright (C) 2007-2026 Tanzil Project
+#  License: Creative Commons Attribution 3.0
+#
+#  This copy of the Quran text is carefully produced, highly 
+#  verified and continuously monitored by a group of specialists 
+#  at Tanzil Project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies 
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This Quran text can be used in any website or application, 
+#    provided that its source (Tanzil Project) is clearly indicated, 
+#    and a link is made to tanzil.net to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies 
+#    of the text, and shall be reproduced appropriately in all files 
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.net/updates/
+#
+#====================================================================
+
+OTHER DATA SETS IN THIS BUILD (as recorded in data/quran-data.js; rights decisions for these are open, see the owner's report):
+- gharib: Al-Muyassar fi al-Gharib, via spa5k/tafsir_api v1.2.3 (al-muyassar-fi-al-gharib); licence to be confirmed (QUL resource 519)
+- meaningEn: Saheeh International (translation of the meaning), via alquran.cloud
+- saadi: Tafsir al-Sa'di, via spa5k/tafsir_api v1.2.3 (ar-tafseer-al-saddi)
+- tafsirAr: King Fahad Quran Complex, via alquran.cloud
+- text: Tanzil Project (https://tanzil.net), Uthmani v1.1, unchanged; the bismillah prefix of ayah 1 (surahs 2-114 except 9) is omitted by code
+- wordExp: Al-Muyassar fi al-Gharib (words matched to the source's own segments)
+- tafsir (Al-Muyassar): QuranEnc, data/moyassar.js
+- recitation: Mahmoud Khalil Al-Husary, Husary_128kbps ayah files and word clips cut from them
